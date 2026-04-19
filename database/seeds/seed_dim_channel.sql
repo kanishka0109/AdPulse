@@ -1,0 +1,1 @@
+-- Inserts canonical channel rows (Meta, Google Ads, Email, Organic) before fact tables are loaded. Guarantees referential integrity for foreign keys from dim_campaign.

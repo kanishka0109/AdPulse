@@ -1,0 +1,100 @@
+# Excludes secrets, virtualenvs, caches, large binaries, profiling outputs,
+# ML artifacts, BI temp files, and other generated content from version control.
+
+# ---------- Secrets & environment ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# ---------- Python virtual environments ----------
+venv/
+env/
+.venv/
+ENV/
+
+# ---------- Python byte-code & build artifacts ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.eggs/
+pip-wheel-metadata/
+
+# ---------- Testing & coverage ----------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+
+# ---------- Type-checking caches ----------
+.mypy_cache/
+.ruff_cache/
+.pyre/
+
+# ---------- Jupyter notebooks ----------
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# ---------- Data files (raw + generated) ----------
+data/raw/
+data/processed/
+data/profiling/
+data/exports/
+!data/README.md
+*.csv
+*.parquet
+*.feather
+*.xlsx
+*.xls
+!tests/**/*.csv
+
+# ---------- ML artifacts ----------
+ml/artifacts/
+*.pkl
+*.joblib
+*.h5
+*.onnx
+*.pt
+*.ckpt
+mlruns/
+
+# ---------- Databases / dumps ----------
+*.sqlite
+*.sqlite3
+*.db
+*.sql.gz
+*.dump
+
+# ---------- Logs ----------
+*.log
+logs/
+
+# ---------- BI tool temp files ----------
+*.pbix.tmp
+*.twb.bak
+*.twbx.bak
+
+# ---------- Docker ----------
+docker-compose.override.yml
+
+# ---------- IDE / editor ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.history/
+.claude/
+
+# ---------- OS junk ----------
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,1 @@
+-- Query 8 — Detects campaign fatigue by identifying declining CTR trends across rolling windows.

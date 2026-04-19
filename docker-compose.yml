@@ -1,0 +1,1 @@
+# Orchestrates the local dev stack: mysql service with a persistent volume, app service that runs ETL and chatbot, n8n service for automation, optional jupyter service for notebooks. Lets a new contributor run `docker compose up` and have everything.

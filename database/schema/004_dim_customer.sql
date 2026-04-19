@@ -1,0 +1,1 @@
+-- Defines dim_customer: customer dimension with customer_id PK, demographics (age, income, education, marital_status), region, and acquisition_channel.

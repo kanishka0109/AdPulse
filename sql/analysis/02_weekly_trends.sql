@@ -1,0 +1,1 @@
+-- Query 2 — Weekly spend and ROAS per channel with LAG() window function computing week-over-week delta. Catches early signs of ad fatigue and budget misallocation.

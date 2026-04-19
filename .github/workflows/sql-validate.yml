@@ -1,0 +1,1 @@
+# Spins up an ephemeral MySQL service container, applies every file in database/schema/, then dry-runs each query in sql/analysis/ to catch regressions in schema or query compatibility.

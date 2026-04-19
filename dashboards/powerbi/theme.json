@@ -1,0 +1,3 @@
+{
+  "_comment": "Power BI theme file implementing the channel color palette defined in configs/dashboard.yaml. Imported into the .pbix files via View > Themes."
+}

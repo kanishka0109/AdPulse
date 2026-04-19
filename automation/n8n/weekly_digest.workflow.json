@@ -1,0 +1,3 @@
+{
+  "_comment": "Versioned n8n workflow that pulls top analytical queries every Monday at 08:00 and sends a formatted digest via Slack or email."
+}

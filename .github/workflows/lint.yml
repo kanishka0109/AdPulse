@@ -1,0 +1,1 @@
+# Runs ruff, black --check, and sqlfluff lint against Python and SQL files. Blocks merge on style failures to keep the codebase uniform.

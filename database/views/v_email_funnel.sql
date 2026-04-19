@@ -1,0 +1,1 @@
+-- Email funnel view: sent > opened > clicked > unsubscribed per campaign with percentage conversion rates between stages.

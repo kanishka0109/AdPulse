@@ -1,0 +1,19 @@
+# Development-only dependencies.
+# Kept separate from runtime deps so production images stay lean.
+
+# --- Testing ---
+pytest
+pytest-cov
+
+# --- Python linting & formatting ---
+ruff
+black
+
+# --- SQL linting ---
+sqlfluff
+
+# --- Notebooks ---
+jupyter
+
+# --- Git hooks ---
+pre-commit

@@ -1,0 +1,31 @@
+# Runtime Python dependencies for ETL, ML, chatbot, and API.
+# Pin with `pip freeze > requirements.txt` after a clean install.
+
+# --- Data & analysis ---
+pandas
+numpy
+
+# --- Database ---
+sqlalchemy
+pymysql
+
+# --- Config / env ---
+python-dotenv
+
+# --- Machine learning ---
+scikit-learn
+xgboost
+prophet
+
+# --- LLM / chatbot ---
+langchain
+langchain-community
+langchain-openai
+chromadb
+
+# --- Data profiling ---
+ydata-profiling
+
+# --- API server ---
+fastapi
+uvicorn

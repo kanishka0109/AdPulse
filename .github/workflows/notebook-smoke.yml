@@ -1,0 +1,1 @@
+# Uses nbclient to execute EDA and ML notebooks against fixture datasets, ensuring they still run top-to-bottom without errors.

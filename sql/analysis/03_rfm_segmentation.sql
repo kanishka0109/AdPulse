@@ -1,0 +1,1 @@
+-- Query 3 — NTILE-based RFM (Recency, Frequency, Monetary) scoring with CASE segmentation into Champion, Loyal, Recent, At Risk, Lost, Potential.

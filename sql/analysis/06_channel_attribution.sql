@@ -1,0 +1,1 @@
+-- Query 6 — Channel-level spend-vs-revenue attribution summary feeding the CMO executive overview dashboard.

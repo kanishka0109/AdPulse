@@ -1,0 +1,1 @@
+-- Query 10 — Top N campaigns by a blended efficiency score (weighted ROAS x volume). Used on the executive dashboard leaderboard.

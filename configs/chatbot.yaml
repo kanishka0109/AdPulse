@@ -1,0 +1,1 @@
+# LangChain SQL-agent configuration: LLM model name, temperature, max tokens, allowed tables, row-limit safeguards, and path to the system prompt markdown file.

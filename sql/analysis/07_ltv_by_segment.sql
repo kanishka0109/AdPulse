@@ -1,0 +1,1 @@
+-- Query 7 — Average lifetime value per RFM segment. Input to budget-allocation and targeting decisions.

@@ -1,0 +1,35 @@
+[project]
+name = "adpulse"
+version = "0.1.0"
+description = "AI-native marketing analytics platform"
+requires-python = ">=3.11"
+readme = "README.md"
+license = { file = "LICENSE" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B"]
+# E501 (line length) is delegated to black — ruff + black agree on formatting,
+# so ruff shouldn't double-report lines black has already decided to keep long
+# (e.g., docstrings with URLs, long f-strings).
+ignore = ["E501"]
+
+[tool.black]
+line-length = 120
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["pipeline", "ml", "chatbot"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

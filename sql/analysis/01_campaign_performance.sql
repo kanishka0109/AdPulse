@@ -1,0 +1,1 @@
+-- Query 1 — Ranks all campaigns by ROAS with CTR, CPA, total spend, revenue, clicks, conversions. The first question a CMO or marketing director typically asks.

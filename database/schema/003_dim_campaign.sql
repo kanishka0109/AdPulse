@@ -1,0 +1,1 @@
+-- Defines dim_campaign: campaign dimension with campaign_id PK, campaign_name, FK to dim_channel, target_audience, and start/end dates.

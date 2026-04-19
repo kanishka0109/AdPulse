@@ -1,0 +1,1 @@
+-- Persisted view returning per-campaign aggregates (total spend, revenue, clicks, impressions, computed ROAS, CTR, CPA). Used by both BI dashboards and the chatbot to keep metric definitions consistent.

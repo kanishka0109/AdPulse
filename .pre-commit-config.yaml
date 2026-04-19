@@ -1,0 +1,36 @@
+# Pre-commit hooks for AdPulse.
+# Runs automatically before every `git commit`.
+# Install once with: pre-commit install
+# Run manually on all files: pre-commit run --all-files
+
+repos:
+  # ---------- Basic file hygiene ----------
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+
+  # ---------- Python linting (ruff) ----------
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.11
+    hooks:
+      - id: ruff
+        args: [--fix]
+
+  # ---------- Python formatting (black) ----------
+  - repo: https://github.com/psf/black
+    rev: 26.3.1
+    hooks:
+      - id: black
+
+  # ---------- SQL linting (sqlfluff) ----------
+  - repo: https://github.com/sqlfluff/sqlfluff
+    rev: 4.1.0
+    hooks:
+      - id: sqlfluff-lint

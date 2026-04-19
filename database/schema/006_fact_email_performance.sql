@@ -1,0 +1,1 @@
+-- Defines fact_email_performance: per-campaign email metrics with generated columns for open_rate (opens/emails_sent) and click_rate (clicks/opens).

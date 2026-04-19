@@ -1,0 +1,1 @@
+# Normalizes line endings across OS and marks binary formats (.pbix, .twbx, images) so git does not attempt text diffs on them.

@@ -1,0 +1,1 @@
+# Keeps local data, caches, virtualenvs, notebooks, and secrets out of the Docker build context so images stay small and reproducible.

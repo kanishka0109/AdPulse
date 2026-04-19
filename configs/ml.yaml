@@ -1,0 +1,1 @@
+# Hyperparameters, train/test split ratios, random seeds, and feature lists for churn, clustering, and forecasting models. Shared between notebooks and ml/training scripts as a single source of truth.

@@ -1,0 +1,1 @@
+-- Query 5 — Acquisition-month cohort retention. Groups customers by first-purchase month and tracks return activity across subsequent months.

@@ -1,0 +1,1 @@
+# Declarative ETL configuration: input CSV paths, target MySQL tables, batch sizes, upsert keys, per-file date formats. Lets the pipeline swap environments without code changes.

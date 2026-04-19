@@ -1,0 +1,1 @@
+-- Defines dim_channel: channel dimension with channel_id PK, channel_name, and channel_type enum (paid_social, paid_search, email, organic).

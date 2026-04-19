@@ -1,0 +1,1 @@
+-- Query 9 — CPA (cost per acquisition) comparison across target audience segments. Supports budget reallocation decisions.

@@ -1,0 +1,1 @@
+-- Defines fact_campaign_performance: daily campaign metrics with generated columns for CTR (clicks/impressions) and ROAS (revenue/spend) as specified in the build guide.

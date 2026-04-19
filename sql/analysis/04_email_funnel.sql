@@ -1,0 +1,1 @@
+-- Query 4 — Email funnel analysis: open rate, click-to-open rate (CTOR), and unsubscribe rate per campaign.

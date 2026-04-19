@@ -1,0 +1,1 @@
+-- Materialized RFM view with NTILE-based recency, frequency, and monetary scores per customer. Used by the clustering model and BI segmentation visuals.

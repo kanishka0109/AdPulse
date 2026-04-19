@@ -1,0 +1,1 @@
+-- Defines fact_customer_behavior: customer-level behavior fact table with recency_days, num_purchases, total_spend, web_visits, and last_purchase_date. FK to dim_customer.

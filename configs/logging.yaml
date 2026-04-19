@@ -1,0 +1,1 @@
+# Python logging.config.dictConfig definition. Centralizes formatters, handlers (console + rotating file), and per-module log levels used by pipeline, ml, and chatbot packages.

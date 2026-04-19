@@ -1,0 +1,1 @@
+-- Creates the adpulse database with default charset utf8mb4 and utf8mb4_unicode_ci collation. Always the first file applied.
