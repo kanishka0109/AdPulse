@@ -1,1 +1,32 @@
-# KPI thresholds (ROAS red/amber/green bands) and canonical channel color mapping consumed by both the Power BI theme and the chatbot narrative layer.
+roas_bands:
+  red_below: 1.5
+  amber_below: 3.0
+  green_at_least: 3.0
+
+ctr_bands:
+  red_below: 0.005
+  amber_below: 0.02
+  green_at_least: 0.02
+
+channel_colors:
+  Facebook: "#1877F2"
+  Instagram: "#E4405F"
+  Twitter: "#1DA1F2"
+  YouTube: "#FF0000"
+  Pinterest: "#BD081C"
+  "Google Ads": "#34A853"
+  Email: "#9C27B0"
+  Website: "#607D8B"
+  Organic: "#4CAF50"
+
+audiences:
+  default_order:
+    - "Men 18-24"
+    - "Women 18-24"
+    - "Men 25-34"
+    - "Women 25-34"
+    - "Men 35-44"
+    - "Women 35-44"
+    - "Men 45-60"
+    - "Women 45-60"
+    - "All Ages"

@@ -1,3 +1,27 @@
 {
-  "_comment": "Power BI theme file implementing the channel color palette defined in configs/dashboard.yaml. Imported into the .pbix files via View > Themes."
+  "name": "AdPulse",
+  "dataColors": [
+    "#1877F2",
+    "#E4405F",
+    "#1DA1F2",
+    "#FF0000",
+    "#BD081C",
+    "#34A853",
+    "#9C27B0",
+    "#607D8B",
+    "#4CAF50",
+    "#9E9E9E"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#212121",
+  "tableAccent": "#1A73E8",
+  "good": "#16A34A",
+  "neutral": "#F59E0B",
+  "bad": "#DC2626",
+  "textClasses": {
+    "title":         { "fontSize": 20, "fontFace": "Segoe UI Semibold", "color": "#111827" },
+    "header":        { "fontSize": 14, "fontFace": "Segoe UI",          "color": "#1F2937" },
+    "label":         { "fontSize": 11, "fontFace": "Segoe UI",          "color": "#4B5563" },
+    "callout":       { "fontSize": 36, "fontFace": "Segoe UI Bold",     "color": "#111827" }
+  }
 }
