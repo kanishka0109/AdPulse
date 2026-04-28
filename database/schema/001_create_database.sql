@@ -1,1 +1,7 @@
--- Creates the adpulse database with default charset utf8mb4 and utf8mb4_unicode_ci collation. Always the first file applied.
+-- 001_create_database.sql
+-- Always applied first. Idempotent.
+CREATE DATABASE IF NOT EXISTS adpulse
+    DEFAULT CHARACTER SET utf8mb4
+    DEFAULT COLLATE utf8mb4_unicode_ci;
+
+USE adpulse;
