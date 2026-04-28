@@ -1,1 +1,47 @@
-# Declarative ETL configuration: input CSV paths, target MySQL tables, batch sizes, upsert keys, per-file date formats. Lets the pipeline swap environments without code changes.
+# Declarative ETL configuration.
+# Paths are resolved relative to the repo root.
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  profiling_dir: data/profiling
+  exports_dir: data/exports
+
+# Source CSV -> dataset key. The cleaning function and target tables are
+# selected by dataset key in pipeline/clean.py and pipeline/load.py.
+sources:
+  social_ads:
+    file: social_media_ads.csv.csv
+    sep: ","
+    encoding: utf-8
+    date_format: "%Y-%m-%d"
+  campaign_logs:
+    file: marketing_campaign_dataset.csv
+    sep: ","
+    encoding: utf-8
+    date_format: "%Y-%m-%d"
+  customers:
+    file: marketing_campaign.csv
+    sep: "\t"
+    encoding: utf-8
+    date_format: "%d-%m-%Y"
+  email_crm:
+    file: CRM_Cleaned_Data_v1.csv
+    sep: ","
+    encoding: utf-8
+    date_format: null
+
+load:
+  batch_size: 5000
+  if_exists: append
+  truncate_before_load: true
+
+validation:
+  max_null_ratio: 0.30
+  min_rows:
+    dim_channel: 4
+    dim_campaign: 100
+    dim_customer: 100
+    fact_campaign_performance: 1000
+    fact_email_performance: 100
+    fact_customer_behavior: 100

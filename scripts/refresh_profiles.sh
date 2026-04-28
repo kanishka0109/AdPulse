@@ -1,1 +1,4 @@
-# Regenerates every ydata-profiling HTML report for the raw datasets into data/profiling/.
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+python -m pipeline.profile

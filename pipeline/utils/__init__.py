@@ -1,3 +1,1 @@
-"""
-Marks pipeline/utils/ as a subpackage.
-"""
+"""Pipeline utility helpers."""
