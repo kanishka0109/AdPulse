@@ -1,1 +1,41 @@
-# LangChain SQL-agent configuration: LLM model name, temperature, max tokens, allowed tables, row-limit safeguards, and path to the system prompt markdown file.
+llm:
+  provider: openai          # one of [openai, anthropic]
+  model: gpt-4o-mini
+  temperature: 0.0
+  max_tokens: 1024
+
+agent:
+  system_prompt_path: chatbot/prompts/system_prompt.md
+  few_shot_path: chatbot/prompts/few_shot.md
+  max_iterations: 6
+  return_intermediate_steps: false
+
+guardrails:
+  read_only: true
+  default_row_limit: 100
+  max_row_limit: 1000
+  allowed_tables:
+    - dim_channel
+    - dim_campaign
+    - dim_customer
+    - fact_campaign_performance
+    - fact_email_performance
+    - fact_customer_behavior
+    - v_campaign_summary
+    - v_customer_rfm
+    - v_email_funnel
+  blocked_keywords:
+    - INSERT
+    - UPDATE
+    - DELETE
+    - DROP
+    - TRUNCATE
+    - ALTER
+    - CREATE
+    - GRANT
+    - REVOKE
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  cors_origins: ["*"]

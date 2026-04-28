@@ -1,3 +1,1 @@
-"""
-Agent tools subpackage marker.
-"""
+"""Agent tools."""

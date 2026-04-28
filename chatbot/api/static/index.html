@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AdPulse Analyst</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #0e1116;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --user-bubble: #1f6feb;
+      --bot-bubble: #21262d;
+      --code-bg: #0d1117;
+      --error: #f85149;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+    header h1 { margin: 0; font-size: 17px; letter-spacing: 0.2px; }
+    header .subtitle { font-size: 12px; color: var(--muted); }
+    header a { color: var(--accent); text-decoration: none; font-size: 12px; margin-left: auto; }
+
+    main {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-width: 880px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .msg {
+      max-width: 92%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      line-height: 1.5;
+      font-size: 14px;
+      word-wrap: break-word;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--user-bubble);
+      color: white;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--bot-bubble);
+      border: 1px solid var(--border);
+    }
+
+    .answer { margin: 0 0 4px; }
+    .label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-top: 10px;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      font-size: 12px;
+      margin: 6px 0 0;
+      font-family: 'Consolas', 'SF Mono', Monaco, monospace;
+      white-space: pre;
+    }
+
+    .examples {
+      padding: 0 24px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--accent);
+      background: transparent;
+      transition: background 0.15s;
+      font-family: inherit;
+    }
+    .chip:hover { background: var(--surface); }
+
+    form {
+      display: flex;
+      padding: 14px 24px;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    input[type=text] {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+    input[type=text]:focus { border-color: var(--accent); }
+    button.send {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    button.send:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .typing { color: var(--muted); font-style: italic; }
+    .error-text { color: var(--error); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AdPulse Analyst</h1>
+    <div class="subtitle">Natural-language Q&amp;A over the marketing warehouse</div>
+    <a href="/docs" target="_blank">API docs &rarr;</a>
+  </header>
+
+  <main>
+    <div id="messages">
+      <div class="msg bot">
+        <div class="answer">Ask a question about your marketing warehouse. Try one of the suggestions below, or type your own.</div>
+      </div>
+    </div>
+
+    <div class="examples">
+      <button class="chip" data-q="top campaigns by ROAS">top campaigns by ROAS</button>
+      <button class="chip" data-q="channel performance by spend and revenue">channel performance</button>
+      <button class="chip" data-q="email funnel open and click rates">email funnel</button>
+      <button class="chip" data-q="RFM segments breakdown">RFM segments</button>
+      <button class="chip" data-q="CPA by channel">CPA by channel</button>
+      <button class="chip" data-q="audience targeting performance">audience targeting</button>
+    </div>
+
+    <form id="ask-form" autocomplete="off">
+      <input type="text" id="q" placeholder="Ask about campaigns, channels, customers..." required>
+      <button type="submit" class="send" id="send">Send</button>
+    </form>
+  </main>
+
+  <script>
+    const messagesEl = document.getElementById('messages');
+    const form = document.getElementById('ask-form');
+    const qEl = document.getElementById('q');
+    const sendBtn = document.getElementById('send');
+
+    function escapeHtml(s) {
+      return (s == null ? '' : String(s)).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function addMessage(html, who) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + who;
+      div.innerHTML = html;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return div;
+    }
+
+    async function ask(question) {
+      addMessage(escapeHtml(question), 'user');
+      const placeholder = addMessage('<span class="typing">Thinking&hellip;</span>', 'bot');
+      sendBtn.disabled = true;
+      try {
+        const res = await fetch('/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question })
+        });
+        if (!res.ok) {
+          const detail = await res.text();
+          placeholder.innerHTML = '<span class="error-text">HTTP ' + res.status + ': ' + escapeHtml(detail) + '</span>';
+          return;
+        }
+        const data = await res.json();
+        let html = '';
+        if (data.answer) html += '<div class="answer">' + escapeHtml(data.answer) + '</div>';
+        if (data.sql) html += '<div class="label">SQL</div><pre>' + escapeHtml(data.sql) + '</pre>';
+        if (data.rows) html += '<div class="label">Rows</div><pre>' + escapeHtml(data.rows) + '</pre>';
+        if (data.error) html += '<div class="error-text">' + escapeHtml(data.error) + '</div>';
+        if (!html) html = '<span class="typing">(empty response)</span>';
+        placeholder.innerHTML = html;
+      } catch (e) {
+        placeholder.innerHTML = '<span class="error-text">Network error: ' + escapeHtml(e.message) + '</span>';
+      } finally {
+        sendBtn.disabled = false;
+        qEl.focus();
+      }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = qEl.value.trim();
+      if (!q) return;
+      qEl.value = '';
+      ask(q);
+    });
+
+    document.querySelectorAll('.chip').forEach(b => {
+      b.addEventListener('click', () => ask(b.dataset.q));
+    });
+
+    qEl.focus();
+  </script>
+</body>
+</html>

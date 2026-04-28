@@ -1,3 +1,1 @@
-"""
-Retriever subpackage marker.
-"""
+"""Schema retrievers."""

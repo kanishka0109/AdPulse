@@ -1,3 +1,1 @@
-"""
-Marks chatbot/ as a Python package.
-"""
+"""AdPulse natural-language SQL chatbot."""
