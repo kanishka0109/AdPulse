@@ -25,6 +25,7 @@ target-version = ["py311"]
 minversion = "7.0"
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
+pythonpath = ["."]
 
 [tool.coverage.run]
 branch = true

@@ -1,16 +1,18 @@
 # Runtime Python dependencies for ETL, ML, chatbot, and API.
-# Pin with `pip freeze > requirements.txt` after a clean install.
 
 # --- Data & analysis ---
 pandas
 numpy
+pyarrow
 
 # --- Database ---
 sqlalchemy
 pymysql
+cryptography  # required by pymysql for caching_sha2_password (MySQL 8 default)
 
 # --- Config / env ---
 python-dotenv
+pyyaml
 
 # --- Machine learning ---
 scikit-learn
@@ -21,7 +23,6 @@ prophet
 langchain
 langchain-community
 langchain-openai
-chromadb
 
 # --- Data profiling ---
 ydata-profiling
@@ -29,3 +30,6 @@ ydata-profiling
 # --- API server ---
 fastapi
 uvicorn
+
+# --- Reporting ---
+tabulate
