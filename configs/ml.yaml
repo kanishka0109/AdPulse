@@ -1,1 +1,39 @@
-# Hyperparameters, train/test split ratios, random seeds, and feature lists for churn, clustering, and forecasting models. Shared between notebooks and ml/training scripts as a single source of truth.
+random_seed: 42
+artifacts_dir: ml/artifacts
+
+churn:
+  target_col: is_churned
+  recency_threshold_days: 60   # customer counts as churned if no purchase in last N days
+  test_size: 0.2
+  # NOTE: recency_days is intentionally excluded — it defines the churn label,
+  # so including it would be perfect-leakage. The model learns from purchase
+  # behavior, web activity, and demographics.
+  features:
+    - num_purchases
+    - total_spend
+    - web_visits
+    - accepted_campaigns
+    - response_last_campaign
+    - age
+    - income
+  xgb_params:
+    n_estimators: 300
+    max_depth: 5
+    learning_rate: 0.08
+    subsample: 0.9
+    colsample_bytree: 0.9
+    eval_metric: "auc"
+
+clustering:
+  n_clusters: 4
+  features: [recency_days, frequency, monetary]
+  scale: true
+
+forecast:
+  horizon_days: 30
+  metric: revenue   # one of [revenue, spend, roas]
+  prophet_params:
+    yearly_seasonality: true
+    weekly_seasonality: true
+    daily_seasonality: false
+    seasonality_mode: additive

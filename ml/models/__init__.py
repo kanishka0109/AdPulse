@@ -1,3 +1,1 @@
-"""
-ML model classes subpackage marker.
-"""
+"""ML model wrappers."""

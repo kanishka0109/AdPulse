@@ -1,3 +1,1 @@
-"""
-Marks ml/ as a Python package.
-"""
+"""AdPulse ML package."""

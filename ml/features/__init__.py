@@ -1,3 +1,1 @@
-"""
-Feature-engineering subpackage marker.
-"""
+"""Feature-engineering helpers."""
