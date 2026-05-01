@@ -23,6 +23,31 @@
 
 Built as a cohesive analytics system — not a collection of notebooks — AdPulse covers every layer a modern data team ships: ingestion, modeling, analytics, ML, GenAI, and automation.
 
+## Quick start
+
+```bash
+# 1. Clone, set up venv, copy .env
+bash scripts/setup_env.sh           # or scripts/setup_env.ps1 on Windows
+cp .env.example .env                # fill in DB_* (and optionally OPENAI_API_KEY)
+
+# 2. Verify DB
+python scripts/check_db_connection.py
+
+# 3. End-to-end: bootstrap MySQL, run ETL, train all 3 ML models
+python -m pipeline.etl
+python -m ml.training.train_churn
+python -m ml.training.train_clustering
+python -m ml.training.train_forecast
+
+# 4. Ask the chatbot questions (works offline if no API key)
+python -m chatbot.app
+
+# 5. Or run the HTTP server for Slack / n8n
+uvicorn chatbot.api.server:app --port 8000
+```
+
+End-to-end smoke test: `bash scripts/smoke_test.sh`.
+
 ---
 
 ## Project Overview
@@ -51,9 +76,9 @@ The entire system is reproducible: one-command environment setup, a dockerized l
   - 10+ production-quality analytical queries (campaign performance, weekly trends, RFM segmentation, email funnel, cohort retention, channel attribution, LTV, fatigue, CPA, top performers)
 
 - **BI Dashboards**
-  - Power BI (primary) and Tableau (alternative) workbooks
-  - CMO Executive Overview + Analyst Campaign Deep Dive
-  - Live MySQL connection via ODBC / DirectQuery, consistent design system
+  - Power BI (primary) and Tableau (alternative) — full **build specs**, design system (colors, typography, layout grid), and a Power BI `theme.json`
+  - Two specs included: CMO Executive Overview + Analyst Campaign Deep Dive
+  - Live MySQL connection via ODBC / DirectQuery; workbooks are reproducible from the specs and are **not bundled** in the repo (see `dashboards/powerbi/README.md` and `dashboards/tableau/README.md`)
 
 - **Machine Learning Models**
   - **Churn prediction** (XGBoost) with business-framed results
@@ -61,8 +86,9 @@ The entire system is reproducible: one-command environment setup, a dockerized l
   - **ROI forecasting** (Prophet with weekly + yearly seasonality)
 
 - **AI Analyst Chatbot**
-  - LangChain SQL Agent with guardrails, metric tools, and glossary
-  - Optional FastAPI server for integration with Slack / n8n
+  - LangChain SQL Agent with read-only guardrails (multi-statement and DDL keyword blocks, default LIMIT injection)
+  - **Offline fallback** — pattern-matches a small set of canonical questions to canned safe SQL when no LLM API key is configured
+  - Optional FastAPI server (`/ask`, `/health`, `/schema`) for Slack / n8n integration
   - Versioned system prompt and few-shot examples
 
 - **Automation**
@@ -132,6 +158,18 @@ See the file-by-file reference in [`docs/architecture.md`](docs/architecture.md)
 
 ---
 
+## Verified end-to-end run
+
+On a developer machine with the bundled CSVs and a local MySQL 8 instance:
+
+| Stage | Result |
+|---|---|
+| ETL | `dim_channel: 10`, `dim_campaign: 426,605`, `dim_customer: 2,240`, `fact_campaign_performance: 500,000`, `fact_email_performance: 2,603`, `fact_customer_behavior: 2,240` |
+| Tests | 32 passed (19 unit + 13 integration) |
+| Churn model (XGBoost) | AUC 0.58 on held-out test set, no leakage |
+| Clustering (KMeans, k=4) | Silhouette 0.38 on RFM features |
+| Forecast (Prophet, 30 days) | In-sample MAPE 3.7% |
+
 ## Setup Instructions
 
 > High-level only — every step is described in detail in `docs/runbooks/local_setup.md`.
@@ -171,7 +209,7 @@ This repository doubles as a portfolio artefact. The deliverables a hiring manag
 - HTML data-profiling reports in `data/profiling/`
 - 10+ analytical SQL queries in `sql/analysis/`
 - Executable EDA + ML notebooks with business narrative
-- Two live BI dashboards with a consistent design system
+- Two BI dashboard specs (Executive + Deep Dive) plus design system and Power BI theme — workbooks reproducible from specs, not bundled
 - Three trained ML models with model cards in `docs/ml_model_cards/`
 - A natural-language chatbot over the warehouse
 - A 1–2 page case study in `docs/case_study/case_study.md`

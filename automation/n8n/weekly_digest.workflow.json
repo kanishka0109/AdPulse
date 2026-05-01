@@ -1,3 +1,47 @@
 {
-  "_comment": "Versioned n8n workflow that pulls top analytical queries every Monday at 08:00 and sends a formatted digest via Slack or email."
+  "name": "AdPulse Weekly Digest",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "cronExpression", "expression": "0 8 * * 1" }
+          ]
+        }
+      },
+      "name": "Cron — Monday 08:00",
+      "type": "n8n-nodes-base.cron",
+      "position": [240, 240],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "command": "python -m automation.scripts.send_slack_digest"
+      },
+      "name": "Slack digest",
+      "type": "n8n-nodes-base.executeCommand",
+      "position": [560, 200],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "command": "python -m automation.scripts.send_email_digest"
+      },
+      "name": "Email digest",
+      "type": "n8n-nodes-base.executeCommand",
+      "position": [560, 320],
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "Cron — Monday 08:00": {
+      "main": [[
+        { "node": "Slack digest", "type": "main", "index": 0 },
+        { "node": "Email digest", "type": "main", "index": 0 }
+      ]]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "tags": ["adpulse", "weekly-digest"]
 }

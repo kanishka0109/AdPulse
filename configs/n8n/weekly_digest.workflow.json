@@ -1,3 +1,4 @@
 {
-  "_comment": "Versioned export of the n8n weekly digest workflow. Loaded into configs for reference and into automation/n8n/ for import. Keeps workflow definitions under source control."
+  "_comment": "Reference copy. The canonical version lives at automation/n8n/weekly_digest.workflow.json — keep them in sync.",
+  "see": "../../automation/n8n/weekly_digest.workflow.json"
 }

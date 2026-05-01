@@ -1,1 +1,4 @@
-# Tiny deterministic ads dataset used by unit and integration tests. Safe to commit; contains no real user data.
+Campaign_ID,Target_Audience,Campaign_Goal,Duration,Channel_Used,Conversion_Rate,Acquisition_Cost,ROI,Location,Language,Clicks,Impressions,Engagement_Score,Customer_Segment,Date,Company
+1001,Men 18-24,Brand Awareness,30 Days,Instagram,0.05,"$1,000.00",4.5,New York,English,500,10000,7,Health,2024-01-01,Acme
+1002,Women 25-34,Lead Gen,15 Days,Facebook,0.10,"$2,500.00",3.0,Boston,English,800,8000,6,Fashion,2024-01-15,Acme
+1003,Men 35-44,Product Launch,60 Days,Google Ads,0.08,"$5,000.00",2.5,Chicago,English,1200,15000,5,Tech,2024-02-01,Beta

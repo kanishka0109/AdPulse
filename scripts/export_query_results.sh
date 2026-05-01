@@ -1,1 +1,4 @@
-# Runs each .sql file in sql/analysis/ and dumps the results as CSVs into data/exports/. Used when BI dashboards prefer file sources over DirectQuery.
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+python scripts/export_query_results.py
